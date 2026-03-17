@@ -1,0 +1,38 @@
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+
+  <div class="card shadow p-4" style="width: 400px;">
+    <h4 class="text-center mb-3">Add Medicine</h4>
+
+    <form (ngSubmit)="save()">
+
+      <div class="mb-3">
+        <label>ID</label>
+        <input type="number" class="form-control" [(ngModel)]="med.medicineid" name="id">
+      </div>
+
+      <div class="mb-3">
+        <label>Name</label>
+        <input type="text" class="form-control" [(ngModel)]="med.medicinename" name="name">
+      </div>
+
+      <div class="mb-3">
+        <label>Usage</label>
+        <input type="text" class="form-control" [(ngModel)]="med.usage" name="usage">
+      </div>
+
+      <div class="mb-3">
+        <label>Stock</label>
+        <input type="number" class="form-control" [(ngModel)]="med.stock" name="stock">
+      </div>
+
+      <div class="mb-3">
+        <label>Price</label>
+        <input type="number" class="form-control" [(ngModel)]="med.price" name="price">
+      </div>
+
+      <button class="btn btn-primary w-100">Save</button>
+
+    </form>
+  </div>
+
+</div>

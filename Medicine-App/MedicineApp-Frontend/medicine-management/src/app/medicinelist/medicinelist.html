@@ -1,0 +1,47 @@
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="fw-bold">Medicine List</h4>
+    <small>(Total: {{medicines.length}})</small>
+  </div>
+
+  <button class="btn btn-warning mb-3" routerLink="/medicineadd">
+    <i class="fas fa-plus"></i> Add Medicine
+  </button>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div *ngIf="medicines.length === 0" class="alert alert-warning">
+        ⏳ Loading medicines...
+      </div>
+
+      <table class="table table-bordered table-hover" *ngIf="medicines.length > 0">
+        <thead class="table-dark">
+          <tr>
+            <th>Name</th>
+            <th>Usage</th>
+            <th>Stock</th>
+            <th>Price</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+       <tbody>
+  <tr *ngFor="let m of medicines">
+    <td>{{m.medicinename}}</td>
+    <td>{{m.usage}}</td>
+    <td>{{m.stock}}</td>
+    <td>{{m.price}}</td>
+
+    <td>
+      <button [routerLink]="['/medicineedit', m.medicineid]">Edit</button>
+      <button (click)="delete(m.medicineid)">Delete</button>
+    </td>
+  </tr>
+</tbody>
+      </table>
+
+    </div>
+  </div>
+
+</div>
